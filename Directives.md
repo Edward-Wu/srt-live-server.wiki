@@ -19,3 +19,28 @@ description for config file.
 
   ## stat_post_interval 
   the interval of posting the statistic info to server, unit s.
+
+# 2.server
+  ## listen
+  the sls listen port. 
+
+  ## backlog
+  accept connections at the same time
+        
+  ## latency 
+  the net latency of srt. unit:ms
+
+  ## domain_player 
+  the play url domain name which can be more than one, divided by space , example: live.sls.com live-1.sls.com;
+  
+  ## domain_publisher 
+  the publish url domain name witch mast be single. example: uplive.sls.com;
+        
+  ## idle_streams_timeout
+  the timeout of no data, when timeout the server will discard the client. unit s, -1 is unlimited.  
+ 
+  ## on_event_url
+  the sls post the on_connect and on_close event to the manager server, the syntax of the post url is like:  
+  http://192.168.31.106:8000/sls/on_event?method=on_connect|on_close&role_name=%s&srt_url=%s
+
+  
