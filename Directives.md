@@ -40,8 +40,9 @@ description for config file.
   the timeout of no data, when timeout the server will discard the client. unit s, -1 is unlimited, for player and publisher.  
  
   ## on_event_url
-  the sls post the on_connect and on_close event to the manager server, the syntax of the post url is like:  
-  http://192.168.31.106:8000/sls/on_event?method=on_connect|on_close&role_name=%s&srt_url=%s
+  the sls post the on_connect and on_close event to the http manager server, the syntax of the post url is like:  
+  http://192.168.31.106:8000/sls/on_event?method=on_connect|on_close&role_name=%s&srt_url=%s&remote_ip=%s&remote_ip=%d
+  in the http manager server, we can check the connection through the role name, srt_url, remote ip and remote port, if return not http reponse code 200 OK, the connection will be refused. we also can record the begin time and end time for the connection.
 
 # 3.app
   ## app_player
