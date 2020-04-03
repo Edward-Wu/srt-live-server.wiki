@@ -20,6 +20,12 @@ description for config file.
   ## stat_post_interval 
   the interval of posting the statistic info to server, unit s.
 
+  ## record_hls_path_prefix 
+  the prefix of record hls, example: /tmp/mov/sls;
+  the full record path is: /tmp/mov/sls/$listen/$domain_publisher/$app_publisher/$stream_name
+  the default vod record filename is: /tmp/mov/sls/$listen/$domain_publisher/$app_publisher/$stream_name/vod.m3u8
+  when publisher stop, the vod record file will be generated.
+
 # 2.server
   ## listen
   the sls listen port. 
@@ -50,6 +56,12 @@ description for config file.
   
   ## app_publisher
   the publisher app name;
+
+  ## record_hls 
+  the record hls switch, on, off, default is off.
+
+  ## record_hls_segment_duration 
+  the dutaion of ts segment, unit s, default is 10s.
 
 # 4.relay
   ## type 
